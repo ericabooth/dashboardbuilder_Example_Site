@@ -24,7 +24,7 @@ ship with Stata. The `county_map_dashboard.html` example additionally needs
 ## Install dashboardbuilder
 
 ```stata
-net install dashboardbuilder, from("https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/") replace force
+ssc install dashboardbuilder
 ```
 
 © Texas 2036 Data & Research. MIT-licensed.
