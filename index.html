@@ -68,7 +68,9 @@
 
   <div class="install">
     <div class="lbl">Install in Stata (16+)</div>
-    <code>net install dashboardbuilder, from("https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/") replace force</code>
+    <code>ssc install dashboardbuilder</code>
+    <div class="lbl" style="margin-top:10px">Or from GitHub</div>
+    <code>net install dashboardbuilder, from("https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/") replace</code>
   </div>
 
   <h2 class="sec">Open a live dashboard</h2>
@@ -96,7 +98,7 @@
       <div class="tag">Time series across tabs</div>
       <h3>A century of US life expectancy</h3>
       <p>Life expectancy from 1900 to 1999 on an overview tab, and the male–female gap on a
-         second tab. Shows multi-series line charts and feeding a different data subset to each
+         second tab. Shows multi-series line charts and a different set of variables in each
          panel.</p>
       <a class="go" href="lifeexp.html">Open dashboard &rarr;</a>
     </div>
@@ -138,8 +140,8 @@
 
 <footer>
   Built with <a href="https://github.com/ericabooth/dashboardbuilder-stata-public">dashboardbuilder</a>
-  (Stata) and, for the county map, <a href="https://github.com/ericabooth/sparkta2-stata">sparkta2</a>.
-  © Texas 2036 Data &amp; Research. MIT-licensed.
+  (Stata) and, for the county map, <a href="https://github.com/ericabooth/sparkta2-stata-public">sparkta2</a>.
+  © 2026 Eric A. Booth. MIT license.
 </footer>
 </body>
 </html>

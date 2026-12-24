@@ -2,7 +2,7 @@
 *! GitHub Pages site: https://ericabooth.github.io/dashboardbuilder_Example_Site/
 *! Run from the site folder:  do build_site.do   (writes *.html next to index.html)
 *! Requires dashboardbuilder (+ a Python 3 visible to Stata). The county map
-*! example additionally needs sparkta2.
+*! and embedded chart examples also need sparkta2.
 version 16
 clear all
 set more off
@@ -116,11 +116,12 @@ else {
         tempfile mapfile
         sparkta2 readiness, id(fips) name(county) geo(texas) type(choropleth) ///
             scheme(blues) title("Workforce readiness by county") ///
-            offline noopen export("`mapfile'.html")
-        * a bivariate cut: readiness x income at once (two numeric vars => bivariate)
+            xlabel("Readiness index") offline noopen export("`mapfile'.html")
+        * a bivariate cut: readiness x income at once, requested with type(bivariate)
         tempfile bimapfile
-        sparkta2 readiness income, id(fips) name(county) geo(texas) ///
+        sparkta2 readiness income, id(fips) name(county) geo(texas) type(bivariate) ///
             title("Readiness and income together") ///
+            xlabel("Readiness index") ylabel("Median income") ///
             offline noopen export("`bimapfile'.html")
         use `counties', clear
         dashboardbuilder init , title("Texas county readiness explorer") ///
@@ -190,7 +191,7 @@ else {
         interp("The same panel html that embeds a map embeds any self-contained HTML: a sparkta2 chart here, but Google Charts, Plotly, or a hand-built page work the same way (CDN-based libraries just need internet).") ///
         note("Chart: sparkta2 (D3). Source: 1980 census extract (sysuse census).")
     dashboardbuilder build using "chart_embed.html", replace pdf noopen ///
-        sourcenote("Chart by sparkta2; dashboard by dashboardbuilder (Texas 2036 Data & Research).")
+        sourcenote("Chart by sparkta2; dashboard by dashboardbuilder.")
 }
 
 di as res _n "site dashboards rebuilt: auto_quick, state_explorer, lifeexp, auto_filter" ///

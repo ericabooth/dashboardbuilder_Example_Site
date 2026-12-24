@@ -16,10 +16,10 @@ From this folder, in Stata 16+ with `dashboardbuilder` installed:
 do build_site.do
 ```
 
-That rewrites `auto_quick.html`, `state_explorer.html`, and `lifeexp.html` from datasets that
-ship with Stata. The `county_map_dashboard.html` example additionally needs
-[`sparkta2`](https://github.com/ericabooth/sparkta2-stata) (it embeds a sparkta2 map via the
-`dashboardbuilder panel html` type); `build_site.do` skips it cleanly if sparkta2 is not installed.
+That rewrites `auto_quick.html`, `state_explorer.html`, `lifeexp.html`, and `auto_filter.html` from
+datasets that ship with Stata. `county_map_dashboard.html` and `chart_embed.html` also need
+[`sparkta2`](https://github.com/ericabooth/sparkta2-stata-public), because they embed a sparkta2 map
+or chart with `dashboardbuilder panel html`; `build_site.do` skips them if `sparkta2` is not installed.
 
 ## Install dashboardbuilder
 
@@ -27,4 +27,4 @@ ship with Stata. The `county_map_dashboard.html` example additionally needs
 ssc install dashboardbuilder
 ```
 
-© Texas 2036 Data & Research. MIT-licensed.
+© 2026 Eric A. Booth. MIT license.
