@@ -186,7 +186,7 @@ else {
         offline noopen export("`donut'.html")
     dashboardbuilder init , title("Embed a chart") ///
         subtitle("the html panel takes any self-contained HTML - here a sparkta2 D3 donut")
-    dashboardbuilder panel html , file("`donut'.html") height(560) ///
+    dashboardbuilder panel html , file("`donut'.html") height(760) ///
         title("Population by census region (1980)") ///
         interp("The same panel html that embeds a map embeds any self-contained HTML: a sparkta2 chart here, but Google Charts, Plotly, or a hand-built page work the same way (CDN-based libraries just need internet).") ///
         note("Chart: sparkta2 (D3). Source: 1980 census extract (sysuse census).")
